@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","functions":{"api/*.py":{"includeFiles":"samples/**"}},"rewrites":[{"destination":"/api/ui","source":"/"},{"destination":"/api/ui","source":"/index.html"},{"destination":"/api/ui?asset=css","source":"/style.css"},{"destination":"/api/ui?asset=js","source":"/app.js"}]}

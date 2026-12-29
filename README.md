@@ -51,6 +51,17 @@ AST, Symbols, and TAC. Sample picker, light/dark theme, download
 `.c`, copy TAC, `Ctrl+Enter` to check. Standard library only —
 `server.py` is a single file with the UI embedded.
 
+### Deploying to Vercel
+
+The repo is Vercel-ready: `vercel.json` rewrites `/`, `/style.css`,
+and `/app.js` to the `api/ui.py` serverless function, and
+`/api/check` + `/api/samples` are Python serverless functions
+wrapping the same pipeline. Import the GitHub repo in Vercel with
+framework preset **Other**, root directory `./`, and no build
+command. (Without `api/` + `vercel.json`, Vercel finds no
+`index.html` and serves a 404 — `server.py` alone is a local
+server, not a Vercel entry point.)
+
 Design references: [Compiler Explorer](https://gcc.godbolt.org)
 (auto-compile on edit, source↔output highlighting), VS Code / Error
 Lens (inline diagnostics, gutter markers, problems panel, status
@@ -99,6 +110,8 @@ Three-address code:
 CodeOK/
 ├── codeok.py                  # lexer + parser/AST + semantics + TAC + CLI
 ├── server.py                  # web UI server (single file, stdlib only)
+├── api/                       # Vercel serverless functions (ui/check/samples)
+├── vercel.json                # Vercel rewrites for the UI assets
 ├── samples/
 │   ├── valid.c                # correct program (factorial, loops, arrays)
 │   ├── invalid.c              # 4 deliberate syntax errors
@@ -106,7 +119,8 @@ CodeOK/
 │   └── semantic_errors.c      # 5 deliberate semantic errors
 ├── tests/
 │   ├── test_codeok.py         # pipeline unit tests
-│   └── test_webui.py          # web UI / API tests (37 tests total)
+│   ├── test_webui.py          # web UI / API tests
+│   └── test_vercel.py         # Vercel entry-point tests (41 tests total)
 ├── CodeOK_Report.docx         # project report (Word)
 ├── CodeOK_Presentation.pptx   # presentation with speaker notes
 ├── COURSE_ALIGNMENT.md        # mapping to course topics/resources
@@ -120,10 +134,10 @@ CodeOK/
 python3 -m unittest discover -s tests -v
 ```
 
-37 tests cover tokenization, lexical errors, syntax errors and
+41 tests cover tokenization, lexical errors, syntax errors and
 recovery, semantic checks (undeclared/redeclared names, type mismatch,
 argument counts, shadowing, assignment targets, return types), the
-symbol table, AST structure, TAC generation, and the web UI/API. All 37 pass.
+symbol table, AST structure, TAC generation, and the web UI/API. All 41 pass.
 
 ## Grammar (EBNF)
 
