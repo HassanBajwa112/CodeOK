@@ -20,7 +20,10 @@ types; and a generator emits three-address code (TAC) as intermediate
 representation. Errors are reported with line, column, source line,
 and what was expected; panic-mode recovery reports several errors per
 run. Implemented in dependency-free Python; verified with four sample
-programs and 31 unit tests, all passing.
+programs and 37 unit tests, all passing. A web UI (`python3 server.py`,
+http://127.0.0.1:8000) provides an editor with syntax highlighting,
+auto-check, inline error markers, and tabs for problems, tokens, AST,
+symbols, and TAC.
 
 ## Pipeline
 

@@ -37,7 +37,26 @@ source ──► Lexer ──► Parser ──► Semantic analysis ──► TA
    arrays, `if/else`, `while`, `for`, `break/continue`, and `return`.
    Generated only when there are no errors.
 
-## How to run
+## Web UI
+
+```bash
+python3 server.py            # then open http://127.0.0.1:8000
+```
+
+A browser editor backed by the same pipeline: syntax highlighting,
+line numbers with error gutter markers, auto-check as you type
+(debounced), click a problem to jump to its line, phase indicator
+(lexer → parser → semantic → TAC), and tabs for Problems, Tokens,
+AST, Symbols, and TAC. Sample picker, light/dark theme, download
+`.c`, copy TAC, `Ctrl+Enter` to check. Standard library only —
+`server.py` is a single file with the UI embedded.
+
+Design references: [Compiler Explorer](https://gcc.godbolt.org)
+(auto-compile on edit, source↔output highlighting), VS Code / Error
+Lens (inline diagnostics, gutter markers, problems panel, status
+bar), and Programiz (editor + output tabs, prominent run button).
+
+## How to run (CLI)
 
 Requires Python 3.8+; no third-party libraries.
 
@@ -79,13 +98,15 @@ Three-address code:
 ```
 CodeOK/
 ├── codeok.py                  # lexer + parser/AST + semantics + TAC + CLI
+├── server.py                  # web UI server (single file, stdlib only)
 ├── samples/
 │   ├── valid.c                # correct program (factorial, loops, arrays)
 │   ├── invalid.c              # 4 deliberate syntax errors
 │   ├── lexical_errors.c       # deliberate lexical errors
 │   └── semantic_errors.c      # 5 deliberate semantic errors
 ├── tests/
-│   └── test_codeok.py         # 31 unit tests
+│   ├── test_codeok.py         # pipeline unit tests
+│   └── test_webui.py          # web UI / API tests (37 tests total)
 ├── CodeOK_Report.docx         # project report (Word)
 ├── CodeOK_Presentation.pptx   # presentation with speaker notes
 ├── COURSE_ALIGNMENT.md        # mapping to course topics/resources
@@ -99,10 +120,10 @@ CodeOK/
 python3 -m unittest discover -s tests -v
 ```
 
-31 tests cover tokenization, lexical errors, syntax errors and
+37 tests cover tokenization, lexical errors, syntax errors and
 recovery, semantic checks (undeclared/redeclared names, type mismatch,
 argument counts, shadowing, assignment targets, return types), the
-symbol table, AST structure, and TAC generation. All 31 pass.
+symbol table, AST structure, TAC generation, and the web UI/API. All 37 pass.
 
 ## Grammar (EBNF)
 
